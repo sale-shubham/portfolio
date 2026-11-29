@@ -20,6 +20,13 @@ export function useReducedMotion() {
   return useSyncExternalStore(reducedMotion.subscribe, reducedMotion.get, reducedMotion.server);
 }
 
+const finePointer = mediaStore("(hover: hover) and (pointer: fine)", false);
+
+/** True on devices with a real mouse or trackpad. Server renders false. */
+export function useFinePointer() {
+  return useSyncExternalStore(finePointer.subscribe, finePointer.get, finePointer.server);
+}
+
 const wideLayout = mediaStore("(min-width: 1024px) and (min-height: 600px)", true);
 
 export function useWideLayout() {
