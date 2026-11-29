@@ -192,6 +192,19 @@ export function Terminal({ onClose, onOpenProject }: Props) {
             <div>
               <Muted>Stack:</Muted> {project.stack.join(", ")}
             </div>
+            {project.links?.length ? (
+              <div>
+                <Muted>Links:</Muted>{" "}
+                {project.links.map((link, i) => (
+                  <span key={link.url}>
+                    {i > 0 ? ", " : ""}
+                    <a href={link.url} target="_blank" rel="noreferrer" className="underline">
+                      {link.label}
+                    </a>
+                  </span>
+                ))}
+              </div>
+            ) : null}
           </div>,
         );
       }
