@@ -1,8 +1,8 @@
 "use client";
 
 import { useId, useMemo, useRef, useState, type ReactNode } from "react";
-import { DEFAULT_WHATSAPP_TEXT, emailLink, profile, projects, sections, services, whatsappLink } from "@/data/profile";
-import { copyEmail, openExternal, scrollToSection } from "@/lib/actions";
+import { DEFAULT_WHATSAPP_TEXT, profile, projects, sections, services, whatsappLink } from "@/data/profile";
+import { copyEmail, openEmail, openExternal, scrollToSection } from "@/lib/actions";
 import { selectIntent } from "./contact-intent";
 import { selectService } from "./service-button";
 import {
@@ -131,7 +131,7 @@ export function CommandPalette({ onClose, onOpenTerminal, onOpenProject, onNotif
         keywords: "contact mail hire enquire",
         icon: <MailIcon />,
         run: () => {
-          openExternal(emailLink());
+          openEmail();
         },
       },
       {

@@ -1,6 +1,7 @@
 import Image from "next/image";
-import { DEFAULT_WHATSAPP_TEXT, emailLink, journey, processSteps, profile, services, skills, whatsappLink } from "@/data/profile";
+import { DEFAULT_WHATSAPP_TEXT, journey, mailtoLink, processSteps, profile, services, skills, whatsappLink } from "@/data/profile";
 import { ContactForm } from "./contact-form";
+import { CopyEmailButton, EmailLink } from "./email-link";
 import { HeroPaths } from "./path-links";
 import { ServiceButton } from "./service-button";
 
@@ -265,9 +266,13 @@ export function Contact() {
               </a>
             </li>
             <li>
-              <a href={emailLink()} target="_blank" rel="noreferrer" className="link-underline break-all text-paper transition-colors hover:text-accent">
-                {profile.email}
-              </a>
+              <EmailLink className="link-underline break-all text-paper transition-colors hover:text-accent">{profile.email}</EmailLink>
+              <p className="mt-1.5 flex gap-3 text-xs text-muted">
+                <a href={mailtoLink()} className="transition-colors hover:text-accent">
+                  Other mail app
+                </a>
+                <CopyEmailButton className="transition-colors hover:text-accent" />
+              </p>
             </li>
             <li>
               <a href={profile.linkedin} target="_blank" rel="noreferrer" className={contactLink}>

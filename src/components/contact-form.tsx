@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { emailLink, profile, services, whatsappLink } from "@/data/profile";
+import { profile, services, whatsappLink } from "@/data/profile";
+import { openEmail } from "@/lib/actions";
 import { SELECT_INTENT_EVENT, type Intent } from "./contact-intent";
 import { SELECT_SERVICE_EVENT } from "./service-button";
 
@@ -125,7 +126,7 @@ export function ContactForm() {
       window.open(whatsappLink(body), "_blank", "noopener,noreferrer");
     } else {
       const subject = intent === "job" ? `Job opportunity from ${values.name.trim()}` : `Project enquiry from ${values.name.trim()}`;
-      window.open(emailLink(subject, body), "_blank", "noopener,noreferrer");
+      openEmail(subject, body);
     }
     setSent(channel);
   }
@@ -257,8 +258,8 @@ export function ContactForm() {
         </div>
         <p className="text-xs leading-relaxed text-muted" aria-live="polite">
           {sent
-            ? `Your ${sent === "whatsapp" ? "WhatsApp" : "Gmail"} should be open with the message filled in. If nothing happened, message ${profile.whatsappDisplay} on WhatsApp or write to ${profile.email}.`
-            : "Both open WhatsApp or Gmail in a new tab with this message filled in."}
+            ? `Your ${sent === "whatsapp" ? "WhatsApp" : "email app"} should be open with the message filled in. If nothing happened, message ${profile.whatsappDisplay} on WhatsApp or write to ${profile.email}.`
+            : "Both open WhatsApp or your email app with this message filled in."}
         </p>
       </div>
     </form>
