@@ -5,7 +5,7 @@ export const profile = {
   name: "Shubham Sale",
   initials: "SS",
   role: "Full stack developer",
-  location: "Nashik, Maharashtra (open to Pune or remote)",
+  location: "Nashik, Maharashtra",
   email: "saleshubham2121@gmail.com",
   github: "https://github.com/sale-shubham",
   githubHandle: "sale-shubham",
@@ -456,7 +456,7 @@ export const journey: JourneyItem[] = [
     id: "ai-alpha",
     period: "Aug 2023 – Present",
     title: "Full Stack Developer",
-    org: "AI Alpha Tech Pvt. Ltd., Nashik",
+    org: "AI Alpha Tech, Nashik",
     summary:
       "Main developer on a multi-tenant cloud ERP and on manufacturing systems, and full stack developer on SaaS, healthcare and B2B products, with React, Next.js, Node.js, NestJS and TypeScript.",
     points: [
