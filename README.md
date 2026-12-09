@@ -53,7 +53,7 @@ Pushing to `main` triggers an AWS Amplify build that follows `amplify.yml` and p
 
 ## Client work
 
-The client projects shown on the site were built at AI Alpha Tech Pvt. Ltd. Their code is private and is not part of this repository.
+The client projects shown on the site were built at AI Alpha Tech. Their code is private and is not part of this repository.
 
 ## Contact
 

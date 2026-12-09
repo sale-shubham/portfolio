@@ -33,7 +33,7 @@ const person = {
   email: `mailto:${profile.email}`,
   telephone: `+${profile.whatsapp}`,
   address: { "@type": "PostalAddress", addressLocality: "Nashik", addressRegion: "Maharashtra", addressCountry: "IN" },
-  worksFor: { "@type": "Organization", name: "AI Alpha Tech Pvt. Ltd." },
+  worksFor: { "@type": "Organization", name: "AI Alpha Tech" },
   sameAs: [profile.github, profile.linkedin],
   knowsAbout: skills.flatMap((s) => s.items).slice(0, 20),
 };
