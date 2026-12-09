@@ -6,6 +6,7 @@ import { RevealOnScroll } from "@/components/reveal";
 import { About, Contact, Experience, Footer, Hero, Services } from "@/components/sections";
 import { UIProvider } from "@/components/ui-provider";
 import { WhatsAppButton } from "@/components/whatsapp-button";
+import { CursorFollower } from "@/components/cursor-follower";
 import { Work } from "@/components/work";
 import { profile, skills } from "@/data/profile";
 
@@ -84,6 +85,7 @@ export default function Home() {
         </main>
         <Footer />
         <WhatsAppButton />
+        <CursorFollower />
         <div className="grain" aria-hidden="true" />
         <RevealOnScroll />
       </UIProvider>

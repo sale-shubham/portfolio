@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useId, useState } from "react";
-import { profile, services, whatsappLink } from "@/data/profile";
+import { emailLink, profile, services, whatsappLink } from "@/data/profile";
 import { SELECT_INTENT_EVENT, type Intent } from "./contact-intent";
 import { SELECT_SERVICE_EVENT } from "./service-button";
 
@@ -65,7 +65,7 @@ function composeBody(values: Values, intent: Intent): string {
   return lines.join("\n").trim();
 }
 
-/** Builds the enquiry and hands it to WhatsApp or the visitor's email app. No server or third-party service involved. */
+/** Builds the enquiry and hands it to WhatsApp or Gmail compose in a new tab. No server or third-party service involved. */
 export function ContactForm() {
   const id = useId();
   const [intent, setIntent] = useState<Intent>("job");
@@ -125,7 +125,7 @@ export function ContactForm() {
       window.open(whatsappLink(body), "_blank", "noopener,noreferrer");
     } else {
       const subject = intent === "job" ? `Job opportunity from ${values.name.trim()}` : `Project enquiry from ${values.name.trim()}`;
-      window.location.href = `mailto:${profile.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+      window.open(emailLink(subject, body), "_blank", "noopener,noreferrer");
     }
     setSent(channel);
   }
@@ -257,8 +257,8 @@ export function ContactForm() {
         </div>
         <p className="text-xs leading-relaxed text-muted" aria-live="polite">
           {sent
-            ? `Your ${sent === "whatsapp" ? "WhatsApp" : "email app"} should be open with the message filled in. If nothing happened, message ${profile.whatsappDisplay} on WhatsApp or write to ${profile.email}.`
-            : "Both open your WhatsApp or email app with this message filled in."}
+            ? `Your ${sent === "whatsapp" ? "WhatsApp" : "Gmail"} should be open with the message filled in. If nothing happened, message ${profile.whatsappDisplay} on WhatsApp or write to ${profile.email}.`
+            : "Both open WhatsApp or Gmail in a new tab with this message filled in."}
         </p>
       </div>
     </form>

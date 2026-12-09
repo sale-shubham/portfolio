@@ -15,6 +15,7 @@ function CardText({ project, onOpen }: { project: Project; onOpen: () => void })
         <button
           type="button"
           onClick={onOpen}
+          data-cursor-label="Open"
           aria-label={`${project.name}, read case study`}
           className="text-left after:absolute after:inset-0 after:content-[''] focus-visible:outline-none"
         >
@@ -23,6 +24,16 @@ function CardText({ project, onOpen }: { project: Project; onOpen: () => void })
       </h3>
       <p className="mt-2 text-sm leading-relaxed text-muted">{project.tagline}</p>
       <p className="text-mono mt-3 text-[10px] tracking-widest text-muted uppercase">{project.credit}</p>
+      {project.links?.length ? (
+        <a
+          href={project.links[0].url}
+          target="_blank"
+          rel="noreferrer"
+          className="text-mono relative z-10 mt-2 inline-block text-[10px] tracking-widest text-accent uppercase underline-offset-4 hover:underline"
+        >
+          {project.links[0].label} ↗
+        </a>
+      ) : null}
     </>
   );
 }
@@ -30,7 +41,7 @@ function CardText({ project, onOpen }: { project: Project; onOpen: () => void })
 function WideCard({ project, index, onOpen }: { project: Project; index: number; onOpen: () => void }) {
   return (
     <article className="work-card flow-host group relative shrink-0">
-      <div className="card-frame relative aspect-[16/10] overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-500 group-hover:border-accent/40">
+      <div className="card-frame relative grid aspect-[16/10] overflow-hidden rounded-lg border border-line bg-surface transition-colors duration-500 group-hover:border-accent/40">
         <div className="card-grid absolute inset-0 flex flex-col p-6 md:p-8">
           <div className="flex items-center justify-between">
             <span className="text-mono text-[10px] tracking-[0.3em] text-muted uppercase">
@@ -45,7 +56,7 @@ function WideCard({ project, index, onOpen }: { project: Project; index: number;
           </div>
         </div>
         <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-surface via-surface/50 to-transparent" />
-        <div className="absolute right-0 bottom-0 left-0 p-6 md:p-8">
+        <div className="z-10 self-end p-6 md:p-8">
           <CardText project={project} onOpen={onOpen} />
         </div>
       </div>
@@ -168,7 +179,7 @@ export function Work() {
               </h2>
             </div>
             <p className="text-mono max-w-xs text-[11px] leading-relaxed tracking-wide text-muted md:text-right" data-reveal>
-              Built at AI Alpha Tech for its clients. Open a case study to see how each one works.
+              Client and product work from AI Alpha Tech, plus NobleBid, a personal project you can try live. Open a case study to see how each one works.
             </p>
           </div>
         </div>

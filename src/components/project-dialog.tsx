@@ -46,6 +46,22 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
           </p>
           <p className="mt-5 max-w-[60ch] text-lg leading-relaxed text-muted">{project.summary}</p>
 
+          {project.links?.length ? (
+            <div className="mt-6 flex flex-wrap gap-3">
+              {project.links.map((link, i) => (
+                <a
+                  key={link.url}
+                  href={link.url}
+                  target="_blank"
+                  rel="noreferrer"
+                  className={i === 0 ? "btn-accent" : "btn-outline"}
+                >
+                  {link.label}
+                </a>
+              ))}
+            </div>
+          ) : null}
+
           <figure className="flow-host flow-live mt-10 rounded-xl border border-line bg-ink/60 p-5 md:p-8">
             <FlowDiagram id={`dialog-${project.slug}`} flow={project.flow} label={project.flowLabel} />
             <figcaption className="text-mono mt-4 text-[10px] tracking-[0.2em] text-muted uppercase">{project.flowLabel}</figcaption>
@@ -73,7 +89,7 @@ export function ProjectDialog({ project, onClose }: { project: Project; onClose:
           </div>
 
           <p className="mt-12 border-t border-line pt-6 text-sm text-muted">
-            Client project built at AI Alpha Tech. Shown with credit to the company; code is private.
+            {project.footer ?? "Client project built at AI Alpha Tech. Shown with credit to the company; code is private."}
           </p>
         </div>
       </div>
