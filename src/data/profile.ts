@@ -45,6 +45,14 @@ export function emailLink(subject?: string, body?: string): string {
   return `https://mail.google.com/mail/?${params.toString()}`;
 }
 
+/** Plain mailto: link to Shubham, for visitors who want their default mail app. */
+export function mailtoLink(subject?: string, body?: string): string {
+  const parts: string[] = [];
+  if (subject) parts.push(`subject=${encodeURIComponent(subject)}`);
+  if (body) parts.push(`body=${encodeURIComponent(body)}`);
+  return `mailto:${profile.email}${parts.length ? `?${parts.join("&")}` : ""}`;
+}
+
 export type Service = {
   id: string;
   title: string;
