@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { DEFAULT_WHATSAPP_TEXT, journey, profile, projects, sections, services, skills, whatsappLink } from "@/data/profile";
+import { DEFAULT_WHATSAPP_TEXT, emailLink, journey, profile, projects, sections, services, skills, whatsappLink } from "@/data/profile";
 import { copyEmail, openExternal, scrollToSection } from "@/lib/actions";
 import { useDialogFocus } from "./use-dialog-focus";
 
@@ -263,7 +263,7 @@ export function Terminal({ onClose, onOpenProject }: Props) {
             <div>
               <Heading>Role enquiries</Heading>
               <div>
-                Email <a className="term-link" href={`mailto:${profile.email}`}>{profile.email}</a> or message {profile.whatsappDisplay} on WhatsApp.
+                Email <a className="term-link" href={emailLink()} target="_blank" rel="noreferrer">{profile.email}</a> or message {profile.whatsappDisplay} on WhatsApp.
               </div>
               <div className="term-muted">
                 Type <Cmd>resume</Cmd> to open my resume, or <Cmd>experience</Cmd> to read it here.
@@ -289,7 +289,7 @@ export function Terminal({ onClose, onOpenProject }: Props) {
               {profile.whatsappDisplay}
             </a>
             <span className="term-heading">Email</span>
-            <a className="term-link" href={`mailto:${profile.email}`}>{profile.email}</a>
+            <a className="term-link" href={emailLink()} target="_blank" rel="noreferrer">{profile.email}</a>
             <span className="term-heading">LinkedIn</span>
             <a className="term-link" href={profile.linkedin} target="_blank" rel="noreferrer">
               linkedin.com/in/{profile.linkedinHandle}

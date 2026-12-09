@@ -33,6 +33,18 @@ export function whatsappLink(text?: string): string {
   return text ? `${base}?text=${encodeURIComponent(text)}` : base;
 }
 
+/**
+ * Gmail web compose link to Shubham, optionally with a subject and body.
+ * Used instead of mailto: because mailto: needs a desktop mail app, and many
+ * visitors (laptops with only Gmail in the browser) have none set up.
+ */
+export function emailLink(subject?: string, body?: string): string {
+  const params = new URLSearchParams({ view: "cm", fs: "1", to: profile.email });
+  if (subject) params.set("su", subject);
+  if (body) params.set("body", body);
+  return `https://mail.google.com/mail/?${params.toString()}`;
+}
+
 export type Service = {
   id: string;
   title: string;
